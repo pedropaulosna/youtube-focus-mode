@@ -1,0 +1,180 @@
+/*
+ * YouTube Focus Mode
+ * Esconde TUDO exceto: barra de busca, player de vídeo e informações essenciais.
+ */
+
+/* ===== PÁGINA INICIAL (youtube.com/) ===== */
+/* Esconder o feed inteiro da home */
+ytd-browse[page-subtype="home"],
+ytd-browse[page-subtype="trending"],
+ytd-browse[page-subtype="subscriptions"] {
+  display: none !important;
+}
+
+/* Esconder feed de recomendações gerais APENAS na home (não em canais) */
+ytd-browse[page-subtype="home"] ytd-rich-grid-renderer,
+ytd-browse[page-subtype="home"] ytd-two-column-browse-results-renderer,
+ytd-browse[page-subtype="trending"] ytd-rich-grid-renderer,
+ytd-browse[page-subtype="subscriptions"] ytd-rich-grid-renderer {
+  display: none !important;
+}
+
+/* ===== SIDEBAR / MENU LATERAL ===== */
+/* Esconder sidebar de navegação */
+tp-yt-app-drawer,
+#guide,
+#guide-button,
+ytd-mini-guide-renderer,
+#guide-inner-content,
+tp-yt-paper-drawer-panel {
+  display: none !important;
+}
+
+/* Compensar espaço da sidebar */
+ytd-page-manager {
+  margin-left: 0 !important;
+}
+
+/* ===== RECOMENDAÇÕES ===== */
+/* Esconder recomendações na lateral do vídeo */
+#related,
+#secondary,
+ytd-watch-next-secondary-results-renderer {
+  display: none !important;
+}
+
+/* Esconder "chips" / filtros de categorias */
+#chips-wrapper,
+ytd-feed-filter-chip-bar-renderer,
+#header-bar ytd-feed-filter-chip-bar-renderer,
+yt-chip-cloud-renderer {
+  display: none !important;
+}
+
+/* Esconder seções "Para você", "Em alta" etc — apenas na home */
+ytd-browse[page-subtype="home"] ytd-rich-section-renderer,
+ytd-browse[page-subtype="home"] ytd-reel-shelf-renderer,
+ytd-browse[page-subtype="home"] ytd-shelf-renderer {
+  display: none !important;
+}
+
+/* ===== SHORTS ===== */
+/* Esconder Shorts globalmente */
+ytd-reel-shelf-renderer,
+ytd-rich-shelf-renderer[is-shorts],
+ytd-shorts {
+  display: none !important;
+}
+
+/* Esconder Shorts nos resultados de busca — inclui shelves genéricos */
+ytd-search ytd-reel-shelf-renderer,
+ytd-search [is-shorts],
+ytd-search ytd-video-renderer:has(a[href*="/shorts/"]),
+ytd-search ytd-shelf-renderer:has(a[href*="/shorts/"]),
+ytd-search ytd-shelf-renderer:has(ytd-reel-item-renderer) {
+  display: none !important;
+}
+
+/* Esconder aba/seção de Shorts em canais (mas manter vídeos normais) */
+ytd-browse[page-subtype="channels"] ytd-reel-shelf-renderer {
+  display: none !important;
+}
+
+/* ===== COMENTÁRIOS ===== */
+/* Comentários VISÍVEIS na página de vídeo */
+
+/* ===== NOTIFICAÇÕES / BOTÕES EXTRAS ===== */
+/* Esconder notificações e botões da topbar (manter só busca + logo) */
+ytd-notification-topbar-button-renderer,
+#buttons > ytd-topbar-menu-button-renderer:not(:first-child),
+#voice-search-button {
+  display: none !important;
+}
+
+/* ===== ADS ===== */
+/* Esconder ads visuais em volta */
+#masthead-ad,
+ytd-banner-promo-renderer,
+ytd-statement-banner-renderer,
+ytd-brand-video-shelf-renderer,
+ytd-brand-video-singleton-renderer,
+ytd-ad-slot-renderer,
+ytd-in-feed-ad-layout-renderer,
+ytd-display-ad-renderer,
+#player-ads {
+  display: none !important;
+}
+
+/* ===== RODAPÉ ===== */
+#footer,
+ytd-guide-signin-promo-renderer {
+  display: none !important;
+}
+
+/* ===== PÁGINA DE WATCH ===== */
+/* No player, expandir para ocupar mais espaço sem a sidebar */
+ytd-watch-flexy[flexy] #primary.ytd-watch-flexy {
+  max-width: 100% !important;
+}
+
+ytd-watch-flexy[flexy] #player-theater-container {
+  max-width: 100% !important;
+}
+
+/* ===== PÁGINA INICIAL: MENSAGEM CUSTOM ===== */
+/* Estilização para a mensagem que injetamos via JS na home */
+#yt-focus-home-message {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 60vh;
+  color: var(--yt-spec-text-secondary, #aaa);
+  font-family: "YouTube Sans", "Roboto", sans-serif;
+  text-align: center;
+  padding: 2rem;
+}
+
+#yt-focus-home-message h2 {
+  font-size: 1.6rem;
+  font-weight: 500;
+  margin-bottom: 0.5rem;
+  color: var(--yt-spec-text-primary, #f1f1f1);
+}
+
+#yt-focus-home-message p {
+  font-size: 1rem;
+  opacity: 0.7;
+}
+
+#yt-focus-home-message kbd {
+  display: inline-block;
+  background: var(--yt-spec-badge-chip-background, #333);
+  border-radius: 4px;
+  padding: 2px 8px;
+  font-family: monospace;
+  font-size: 0.95rem;
+  margin: 0 2px;
+}
+
+/* ===== RESULTADOS DE BUSCA ===== */
+/* Manter os resultados de busca visíveis */
+ytd-search {
+  display: block !important;
+}
+
+ytd-search ytd-two-column-search-results-renderer {
+  display: block !important;
+}
+
+/* Mas esconder ads nos resultados */
+ytd-search ytd-ad-slot-renderer,
+ytd-search ytd-promoted-sparkles-web-renderer {
+  display: none !important;
+}
+
+/* Esconder "Pessoas também pesquisaram" e similares */
+ytd-horizontal-card-list-renderer,
+ytd-search-refinement-card-renderer {
+  display: none !important;
+}
